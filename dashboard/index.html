@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Astral Token Launch Radar</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">TR</div>
+      <div>
+        <h1>Token Launch Radar</h1>
+        <p id="meta-line" class="muted">Pre-token protocol valuation &amp; farming intelligence</p>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="kpi-label">Ranked</span><strong id="kpi-count">&mdash;</strong></div>
+      <div class="kpi"><span class="kpi-label">Watchlist</span><strong id="kpi-watch">&mdash;</strong></div>
+      <div class="kpi"><span class="kpi-label">Top Implied Value</span><strong id="kpi-top">&mdash;</strong></div>
+      <div class="kpi"><span class="kpi-label">Median TVL</span><strong id="kpi-med">&mdash;</strong></div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <input id="search-input" type="search" placeholder="Search protocol, slug, or chain..." />
+    <select id="cat-select"><option value="ALL">All Categories</option></select>
+    <select id="sort-select">
+      <option value="rank">Sort: Rank (Implied Value)</option>
+      <option value="tvl">Sort: TVL (High to Low)</option>
+      <option value="change">Sort: 7d Growth</option>
+      <option value="score">Sort: Signal Score</option>
+    </select>
+    <button id="watch-toggle" class="btn-toggle" type="button">Watchlist Only</button>
+  </section>
+
+  <main class="workspace">
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Protocol</th>
+            <th>Category</th>
+            <th class="num">TVL</th>
+            <th class="num">7d &Delta;</th>
+            <th class="num">Implied Value</th>
+            <th class="num">Signal</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </section>
+
+    <aside id="detail-panel" class="detail">
+      <div id="detail-empty" class="detail-empty">Select any protocol row to inspect valuation drivers and farming steps.</div>
+      <div id="detail-content" class="hidden">
+        <div class="detail-head">
+          <div>
+            <span id="d-rank" class="badge">#1</span>
+            <span id="d-watch" class="badge badge-amber hidden">WATCHLIST</span>
+            <h2 id="d-name">&mdash;</h2>
+            <p id="d-sub" class="muted">&mdash;</p>
+          </div>
+          <div class="detail-val">
+            <span class="kpi-label">Implied Value</span>
+            <strong id="d-value">&mdash;</strong>
+          </div>
+        </div>
+        <div id="d-chains" class="chips"></div>
+        <div class="metrics-grid">
+          <div class="metric"><span>TVL</span><strong id="d-tvl">&mdash;</strong></div>
+          <div class="metric"><span>7d Growth</span><strong id="d-chg">&mdash;</strong></div>
+          <div class="metric"><span>Est. Airdrop Pool</span><strong id="d-pool">&mdash;</strong></div>
+          <div class="metric"><span>Signal Score</span><strong id="d-score">&mdash;</strong></div>
+        </div>
+        <div class="model-box">
+          <h3>Valuation Model</h3>
+          <p id="d-formula" class="mono small">&mdash;</p>
+        </div>
+        <div class="steps-box">
+          <h3>Actionable Farm Plan</h3>
+          <ol id="d-steps"></ol>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
